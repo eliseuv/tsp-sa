@@ -16,13 +16,12 @@ MAIN_FUNCTION
                                 STR_VAR(n_samples));
 
     // Output file
-    std::string output_filename = io::filename({"data/domain2D,type=uniform,moves=twist",
+    std::string output_filename = io::filename({"data/domain2D,type=uniform,moves=swap",
                                                 STR_VAR(node_count),
                                                 STR_VAR(n_samples),
                                                 // STR_VAR(n_steps),
-                                                "(beta,cost_avg,cost_var,spec_heat).csv"});
+                                                "(beta,cost_avg,cost_var).csv"});
     std::cout << STR_VAR(output_filename) << std::endl;
-
 
     // Domain
     topo::EuclideanSpace2D domain(node_count);
@@ -31,7 +30,7 @@ MAIN_FUNCTION
     // Hamiltonian Cycle
     graph::KWGraph kwgraph(domain.metricMatrix());
     graph::HCycle hcycle(kwgraph);
-    graph::HCycle::Twist mcmc(hcycle);
+    graph::HCycle::SimpleSwap mcmc(hcycle);
 
     for (Real beta : betas) {
         Metropolis metropolis(beta);
@@ -40,13 +39,12 @@ MAIN_FUNCTION
         Real cost_avg, cost_var;
         std::tie(cost_avg, cost_var) = metropolis.energyStats(mcmc, n_samples);
 
-        Real spec_heat = beta*beta*cost_var;
-        io::csvStream(std::cout, beta, cost_avg, cost_var, spec_heat);
+        io::csvStream(std::cout, beta, cost_avg, cost_var);
 
         // Save data
         std::ofstream output_file(output_filename, std::ios::app);
         output_file << io::floatingPrecision<Real>;
-        io::csvStream(output_file, beta, cost_avg, cost_var, spec_heat);
+        io::csvStream(output_file, beta, cost_avg, cost_var);
         output_file.close();
 
     }
