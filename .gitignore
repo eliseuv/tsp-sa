@@ -1,0 +1,94 @@
+## General
+
+# Files with no extension
+*
+!/**/
+!*.*
+!Makefile
+
+# vscode directory
+.vscode/
+
+# Binaries
+bin/
+*.out
+*.exe
+*.app
+
+# Data files
+*.dat
+*.tsp
+*.csv
+
+# Plots
+*.png
+*.jpg
+*.pdf
+*.svg
+*.eps
+
+# Videos
+*.mp4
+
+## C++
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+## Python
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
+.ipynb_checkpoints
+.ipynb
+
+# Jupyter Export
+*.html
+
+## Haskell
+
+dist
+dist-*
+cabal-dev
+*.o
+*.hi
+*.hie
+*.chi
+*.chs.h
+*.dyn_o
+*.dyn_hi
+.hpc
+.hsenv
+.cabal-sandbox/
+cabal.sandbox.config
+*.prof
+*.aux
+*.hp
+*.eventlog
+.stack-work/
+cabal.project.local
+cabal.project.local~
+.HTF/
+.ghc.environment.*

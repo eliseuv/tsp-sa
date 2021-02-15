@@ -1,0 +1,13 @@
+#+TITLE: Simulated Annealing
+#+AUTHOR: Eliseu Venites Filho
+
+[[https://en.wikipedia.org/wiki/Simulated_annealing][Simulated Annealing]] is a stochastic optimization algorithm suited for non-convex problems where gradiant descent methods are
+
+* Generalized Simulated Annealing
+
+[[https://link.springer.com/article/10.1007%2FBF01016429][Tsallis Entropy]]
+[[https://www.sciencedirect.com/science/article/pii/S0378437196002713?via%3Dihub][Generalized Simulated Annealing]]
+
+* Travelling Salesman Problem
+
+* TODO
