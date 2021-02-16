@@ -56,7 +56,7 @@ LIB_STATIC = $(LIB_STATIC_PATH)/lib$(LIB_NAME).a
 LIB_DIRECTIVES = -DREPO_ROOT_DIR="\"$(REPO_ROOT_DIR)\"" -DTIMING -DPROFILING
 
 # - Project
-PROJ = correlated_domain#test
+PROJ = heatbath#test
 PROJ_PATH = $(PROJECTS_PATH)/$(PROJ)
 PROJ_INCS = $(LIB_INCS) -I $(PROJ_PATH)
 PROJ_SRC_FILES := $(shell find $(PROJ_PATH) -name '*.cpp')
@@ -69,7 +69,7 @@ BIN_PATH = $(shell echo $(BUILD_PATH)/$(PROJ_PATH)/bin | sed -e 's/\/\.//g')
 PROJ_DIRECTIVES = $(LIB_DIRECTIVES)
 
 # # Compiler
-CC = g++ --enable-kernel=3.16.0
+CC = g++
 CXX_STD = -std=gnu++17
 CC_WARNS = -pedantic -Wall -Wextra -Wfatal-errors
 CC_OPTIMIZATION = -O3 -msse2 #-faggressive-loop-optimizations
