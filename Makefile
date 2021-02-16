@@ -56,7 +56,7 @@ LIB_STATIC = $(LIB_STATIC_PATH)/lib$(LIB_NAME).a
 LIB_DIRECTIVES = -DREPO_ROOT_DIR="\"$(REPO_ROOT_DIR)\"" -DTIMING -DPROFILING
 
 # - Project
-PROJ = heatbath#test
+PROJ = nearest_neighbor#test
 PROJ_PATH = $(PROJECTS_PATH)/$(PROJ)
 PROJ_INCS = $(LIB_INCS) -I $(PROJ_PATH)
 PROJ_SRC_FILES := $(shell find $(PROJ_PATH) -name '*.cpp')

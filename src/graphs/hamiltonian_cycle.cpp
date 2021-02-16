@@ -29,6 +29,46 @@ std::pair<Permutation::State, Real> nearestNeighbourCycle(const topo::FiniteMetr
     return std::make_pair(state, cost);
 }
 
+std::pair<Permutation::State, Real> nearestNeighbourCycle(const graph::KWGraph& kwgraph, size_t initial_node) {
+    Permutation::State state = Permutation::defaultState(kwgraph.nodeCount());
+    std::swap(state[0], state[initial_node]);
+
+    Real cost = 0;
+
+    for (Permutation::State::iterator it_ref = state.begin(); it_ref != (state.end()-1); ++it_ref) {
+        Permutation::State::iterator it_nn = it_ref+1;
+        Real cost_nn = kwgraph.weight(*it_ref, *it_nn);
+        for (Permutation::State::iterator it_test = it_ref+2; it_test != state.end(); ++it_test) {
+            Real cost_test = kwgraph.weight(*it_ref, *it_test);
+            if (cost_test < cost_nn) {
+                it_nn = it_test;
+                cost_nn = cost_test;
+            }
+        }
+        std::iter_swap(it_ref+1, it_nn);
+        cost += cost_nn;
+    }
+    cost += kwgraph.weight(state.back(), state.front());
+
+    // std::cout << initial_node << "\t" << cost << std::endl;
+
+    return std::make_pair(state, cost);
+}
+
+std::pair<Permutation::State, Real> nearestNeighbourCycleMin(const graph::KWGraph& kwgraph) {
+    const size_t N = kwgraph.nodeCount();
+    Real cost_min = std::numeric_limits<Real>::max();
+    Permutation::State state_min(N);
+    for (size_t i = 0; i < N; i++) {
+        auto [state, cost] = nearestNeighbourCycle(kwgraph, i);
+        if (cost < cost_min) {
+            cost_min = cost;
+            state_min = state;
+        }
+    }
+    return std::make_pair(state_min, cost_min);
+}
+
 // # Hamiltonian Cycle
 
 void HCycle::nearest_neighbour(size_t initial_node) {

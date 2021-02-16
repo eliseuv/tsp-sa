@@ -31,6 +31,9 @@ inline Real defaultHCycleCost(const topo::FiniteMetricSpace<PositiveReal>& metri
 
 std::pair<Permutation::State, Real> nearestNeighbourCycle(const topo::FiniteMetricSpace<Real>& metric_space, size_t initial_node=0);
 
+std::pair<Permutation::State, Real> nearestNeighbourCycle(const graph::KWGraph& kwgraph, size_t initial_node);
+std::pair<Permutation::State, Real> nearestNeighbourCycleMin(const graph::KWGraph& kwgraph);
+
 // # Hamiltonian Cycle
 
 class HCycle: public Permutation
@@ -65,6 +68,7 @@ public:
     inline void shuffle(MT19937& gen)    { Permutation::shuffle(gen);    calculateCost(); }
            void shuffle()                { MT19937 gen((std::random_device()()));    shuffle(gen); }
            void nearest_neighbour(size_t initial_node=0);
+           void nearest_neighbour_min();
 
     inline const Real& cost() const { return cost_; }
 
