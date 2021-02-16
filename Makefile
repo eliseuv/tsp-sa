@@ -69,7 +69,7 @@ BIN_PATH = $(shell echo $(BUILD_PATH)/$(PROJ_PATH)/bin | sed -e 's/\/\.//g')
 PROJ_DIRECTIVES = $(LIB_DIRECTIVES)
 
 # # Compiler
-CC = g++
+CC = g++ --enable-kernel=3.16.0
 CXX_STD = -std=gnu++17
 CC_WARNS = -pedantic -Wall -Wextra -Wfatal-errors
 CC_OPTIMIZATION = -O3 -msse2 #-faggressive-loop-optimizations

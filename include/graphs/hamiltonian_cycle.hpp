@@ -176,9 +176,9 @@ public:
 
     inline SimpleSwap(HCycle& hcycle)
     : MCMC(hcycle),
-      i_(0), j_(hcycle.deg()-1),
+      i_(0), j_(1),
       first_state_dist_(0, hcycle.deg()-1),
-      other_state_dist_(1, hcycle.deg()-1)
+      other_state_dist_(2, hcycle.deg()-1)
     { this->local_value_ = 0.0; }
 
     virtual inline void selectNextState(MT19937& gen) final {

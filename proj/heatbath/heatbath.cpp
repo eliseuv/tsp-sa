@@ -34,7 +34,9 @@ MAIN_FUNCTION
 
     for (Real beta : betas) {
         Metropolis metropolis(beta);
-        metropolis.sample(mcmc, n_samples);
+        metropolis.sample(mcmc, n_samples, std::cout);
+
+        return 0;
 
         Real cost_avg, cost_var;
         std::tie(cost_avg, cost_var) = metropolis.energyStats(mcmc, n_samples);
