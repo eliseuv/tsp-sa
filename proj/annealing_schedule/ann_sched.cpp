@@ -28,15 +28,15 @@ MAIN_FUNCTION
     Real alpha = std::pow(final_beta/initial_beta, 1.0/(n_steps-1));
     Real actual_final_beta = std::pow(alpha, n_steps-1)*initial_beta;
     // Output file
-    std::string output_filename = io::filename({"data/domain2D,type=correlated,moves=twist",
-                                                STR_VAR(node_count),
-                                                STR_VAR(rho),
+    std::string output_filename = io::filename({"data/domain2D,type=uniform,moves=twist",
+                                                // STR_VAR(node_count),
+                                                // STR_VAR(rho),
                                                 STR_VAR(initial_beta),
                                                 STR_VAR(final_beta),
                                                 STR_VAR(total_samples),
-                                                // STR_VAR(n_steps),
+                                                STR_VAR(n_steps),
                                                 STR_VAR(n_runs),
-                                                "(n_steps,final_cost_avg,final_cost_var,alpha,actual_final_beta).csv"});
+                                                "(node_count,final_cost_avg,final_cost_var,alpha,actual_final_beta).csv"});
     std::cout << STR_VAR(output_filename) << std::endl;
 
     // Statistics
@@ -47,8 +47,8 @@ MAIN_FUNCTION
 
         // Domain
         topo::EuclideanSpace2D domain(node_count);
-        // domain.distributeUniformly(gen);
-        domain.distributeCorrelatedCoords(gen, rho);
+        domain.distributeUniformly(gen);
+        // domain.distributeCorrelatedCoords(gen, rho);
 
         // Hamiltonian Cycle
         graph::KWGraph kwgraph(domain.metricMatrix());
@@ -62,7 +62,7 @@ MAIN_FUNCTION
         final_costs[n] = hcycle.cost();
 
         auto [final_cost_avg, final_cost_var] = stats::vectorAverageVariance(final_costs, n);
-        io::csvStream(std::cout, rho, final_cost_avg, final_cost_var, actual_final_beta);
+        io::csvStream(std::cout, node_count, final_cost_avg, final_cost_var, actual_final_beta);
 
         // std::cin.get();
 
@@ -73,7 +73,7 @@ MAIN_FUNCTION
     // Save data
     std::ofstream output_file(output_filename, std::ios::app);
     output_file << io::floatingPrecision<Real>;
-    io::csvStream(output_file, n_steps, final_cost_avg, final_cost_var, alpha, actual_final_beta);
+    io::csvStream(output_file, node_count, final_cost_avg, final_cost_var, alpha, actual_final_beta);
     output_file.close();
 
 }
