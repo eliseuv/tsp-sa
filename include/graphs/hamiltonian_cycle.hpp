@@ -141,13 +141,13 @@ public:
         const size_t N = this->hcycle_->deg();
 
         i_ = state_dist_(gen);
-        j_ = (i_+1)%N;
+        j_ = ((i_ == N-1) ? 0 : (i_+1));
 
         this->local_value_ = 0.0;
 
         // Periodic boundaries
-        size_t i_prev = (i_-1)%N;
-        size_t j_next = (j_+1)%N;
+        size_t i_prev = ((i_ == 0) ? (N-1) : (i_-1));
+        size_t j_next = ((j_ == N-1) ? (0) : (j_+1));
 
         // Old edges: [i_prev]--[i] and [j]--[j_next]
         this->local_value_ -= this->hcycle_->weight(i_prev, i_);
@@ -158,9 +158,7 @@ public:
     }
 
     virtual inline void jumpNextState() final {
-        size_t temp = this->hcycle_->state_[i_];
-        this->hcycle_->state_[i_] = this->hcycle_->state_[j_];
-        this->hcycle_->state_[j_] = temp;
+        std::swap(this->hcycle_->state_[i_], this->hcycle_->state_[j_]);
     }
 
 };// HCycle::SimpleSwap
@@ -265,8 +263,8 @@ public:
         this->local_value_ = 0.0;
 
         // Periodic boundaries
-        size_t h = ((i_ == 0)? (N-1) : (i_-1));
-        size_t k = ((j_ == N-1)? (0) : (j_+1));
+        size_t h = ((i_ == 0) ? (N-1) : (i_-1));
+        size_t k = ((j_ == N-1) ? (0) : (j_+1));
 
         // Old edges: [h]--[i] and [j]--[k]
         this->local_value_ -= this->hcycle_->weight(h, i_);

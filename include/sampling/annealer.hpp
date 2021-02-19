@@ -69,13 +69,16 @@ public:
     template <typename State>
     inline Real findInitialBeta(MCMC<State, Real>& mcmc, size_t n_reject, size_t n_accept, Real accepted_ratio=0.95, Real beta_multiplier=0.9);
 
-    // Annealing
+    // Annealing until a final beta is reached
     template <typename State>
     inline size_t annealToBeta(MCMC<State, Real>& mcmc, size_t n_samples, Real final_beta);
     template <typename State>
     inline size_t annealToBeta(MCMC<State, Real>& mcmc, size_t n_samples, Real final_beta, std::ostream& output_stream);
+    
     template <typename State>
-    inline void annealFixedSteps(MCMC<State, Real>& mcmc, size_t n_samples, size_t temperature_steps);
+    inline void annealFixedSteps(MCMC<State, Real>& mcmc, size_t n_samples, size_t n_steps);
+    template <typename State>
+    inline void annealFixedSteps(MCMC<State, Real>& mcmc, size_t n_samples, size_t n_steps, std::ostream& output_stream);
 
     /*
     template <typename State>

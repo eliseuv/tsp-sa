@@ -7,19 +7,22 @@ MAIN_FUNCTION
     std::vector<Real> betas = logspace(-2, 7, 100, 10);
     size_t n_samples = std::pow(2, 22);
     int run_id = 0;
+    Real rho = 1.0;
 
     // PRNG
     MT19937 gen(randomSeed());
 
     // Parse arguments
-    PARSE_ARGS(node_count, n_samples, run_id)
+    PARSE_ARGS(node_count, n_samples, run_id, rho)
     io::csvStream(std::cout,    STR_VAR(node_count),
                                 STR_VAR(n_samples),
-                                STR_VAR(run_id));
+                                STR_VAR(run_id),
+                                STR_VAR(rho));
 
     // Output file
     std::string output_filename = io::filename({"data/domain2D,type=uniform,moves=swap",
                                                 STR_VAR(node_count),
+                                                STR_VAR(rho),
                                                 STR_VAR(n_samples),
                                                 STR_VAR(run_id),
                                                 "(beta,cost_avg,cost_var).csv"});
@@ -27,7 +30,8 @@ MAIN_FUNCTION
 
     // Domain
     topo::EuclideanSpace2D domain(node_count);
-    domain.distributeUniformly(gen);
+    // domain.distributeUniformly(gen);
+    domain.distributeCorrelatedCoords(gen, rho);
 
     // Hamiltonian Cycle
     graph::KWGraph kwgraph(domain.metricMatrix());

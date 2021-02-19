@@ -34,7 +34,6 @@ def data_dir_to_df_dict(data_dir, key_name, reqs_dict={}):
         # Only if everything checks out
         if req_check:
             dfs[key_value] = df_read_file(data_dir+'/'+data_file)
-    print('keys found:', sorted(list(dfs.keys())))
     return dfs
 
 # # Convert keys of a dict to int

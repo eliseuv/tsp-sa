@@ -65,12 +65,12 @@ inline size_t Annealer::annealToBeta(MCMC<State>& mcmc, size_t n_samples, Real f
 }
 
 template <typename State>
-inline void Annealer::annealFixedSteps(MCMC<State>& mcmc, size_t n_samples, size_t temperature_steps)
+inline void Annealer::annealFixedSteps(MCMC<State>& mcmc, size_t n_samples, size_t n_steps)
 {   
     // Annealing loop
     Real initial_beta = this->beta_;
 
-    for (size_t t = 1; t <= temperature_steps; t++) {
+    for (size_t t = 1; t <= n_steps; t++) {
         // Metropolis
         this->sample_(mcmc, n_samples);
         // Update temperature
@@ -78,7 +78,27 @@ inline void Annealer::annealFixedSteps(MCMC<State>& mcmc, size_t n_samples, size
     } // Annealing loop
 
     // Revert to last sampled temperature
-    this->beta_ = this->cooling_(initial_beta, temperature_steps-1);
+    this->beta_ = this->cooling_(initial_beta, n_steps-1);
+
+    mcmc.calculateCurrentValue();
+}
+
+template <typename State>
+inline void Annealer::annealFixedSteps(MCMC<State>& mcmc, size_t n_samples, size_t n_steps, std::ostream& output_stream)
+{   
+    // Annealing loop
+    Real initial_beta = this->beta_;
+
+    for (size_t t = 1; t <= n_steps; t++) {
+        // Metropolis
+        this->sample(mcmc, n_samples);
+        output_stream << this->beta_ << '\t' << mcmc.getCurrentValue() << std::endl;
+        // Update temperature
+        this->beta_ = this->cooling_(initial_beta, t);
+    } // Annealing loop
+
+    // Revert to last sampled temperature
+    this->beta_ = this->cooling_(initial_beta, n_steps-1);
 
     mcmc.calculateCurrentValue();
 }
