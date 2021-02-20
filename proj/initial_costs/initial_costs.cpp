@@ -17,10 +17,10 @@ MAIN_FUNCTION
                                 STR_VAR(n_samples));
 
     // Output file
-    std::string output_filename = io::filename({"data/domain2D,type=uniform",
-                                                // STR_VAR(node_count),
+    std::string output_filename = io::filename({"data/domain2D,type=correlated",
+                                                STR_VAR(node_count),
                                                 STR_VAR(n_samples),
-                                                "(node_count,initial_cost_avg,initial_cost_var).csv"});
+                                                "(rho,initial_cost_avg,initial_cost_var).csv"});
     std::cout << STR_VAR(output_filename) << std::endl;
 
     std::vector<Real> initial_costs(n_samples);
@@ -29,13 +29,13 @@ MAIN_FUNCTION
 
         // Domain
         topo::EuclideanSpace2D domain(node_count);
-        // domain.distributeCorrelatedCoords(gen, rho);
-        domain.distributeUniformly(gen);
+        domain.distributeCorrelatedCoords(gen, rho);
+        // domain.distributeUniformly(gen);
 
         initial_costs[n] = graph::defaultHCycleCost(domain);
 
-        auto [initial_cost_avg, initial_cost_var] = stats::vectorAverageVariance(initial_costs, n);
-        io::csvStream(std::cout, n, node_count, initial_cost_avg, initial_cost_var);
+        auto [initial_cost_avg, initial_cost_var] = stats::vectorAverageVariance(initial_costs, n+1);
+        io::csvStream(std::cout, n, rho, initial_cost_avg, initial_cost_var);
 
     }
 
@@ -44,7 +44,7 @@ MAIN_FUNCTION
     // Save data
     std::ofstream output_file(output_filename, std::ios::app);
     output_file << io::floatingPrecision<Real>;
-    io::csvStream(output_file, node_count, initial_cost_avg, initial_cost_var);
+    io::csvStream(output_file, rho, initial_cost_avg, initial_cost_var);
     output_file.close();
 
 }

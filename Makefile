@@ -56,7 +56,7 @@ LIB_STATIC = $(LIB_STATIC_PATH)/lib$(LIB_NAME).a
 LIB_DIRECTIVES = -DREPO_ROOT_DIR="\"$(REPO_ROOT_DIR)\"" -DTIMING -DPROFILING
 
 # - Project
-PROJ = test#test
+PROJ = final_costs#test
 PROJ_PATH = $(PROJECTS_PATH)/$(PROJ)
 PROJ_INCS = $(LIB_INCS) -I $(PROJ_PATH)
 PROJ_SRC_FILES := $(shell find $(PROJ_PATH) -name '*.cpp')
@@ -95,7 +95,7 @@ DOC_GEN = doxygen
 DOC_PATH = ./doc
 DOC_CONFIG = ./dconfig
 
-.PHONY: all check_proj lib_static lib_shared build run debug_proj clean_pch clean_lib clean_proj clean_bins clean_docs clean docs
+.PHONY: all check_proj lib_static lib_shared build run clean_pch clean_lib clean_proj clean_bins clean_docs clean docs
 all: lib_static lib_shared build
 
 # - Compilation

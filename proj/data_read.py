@@ -2,6 +2,7 @@ import os
 import re
 import numpy as np
 import pandas as pd
+from scipy.stats import linregress
 
 # # Read datafile to dataframe and name columns based on filename
 
