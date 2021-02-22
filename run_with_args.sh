@@ -16,6 +16,8 @@ ARGS=($(python ./$ARGS_PATH))
 
 printf "\nRunning %s ${#ARGS[@]} times\n" "$PROJECT"
 
+tsp -S 15
+
 # Loop on Directives
 for ARG in "${ARGS[@]}"
 do
@@ -30,13 +32,8 @@ do
         $GLOBAL_PATH/$BIN_PATH $ARG
         "
 
-    if [ "$3" == 'CLUSTER' ]
-	then
-		echo "$JOB" | sbatch --time=31-00:00 --nodes=1 --ntasks=1 --partition=long --qos=qos_long #--test-only
-	else
-		tsp -S 15
-        tsp sh -c "$JOB"
-    fi
-
+	# echo "$JOB" | sbatch --time=31-00:00 --nodes=1 --ntasks=1 --partition=long --qos=qos_long #--test-only
+    tsp sh -c "$JOB"
+	
 	printf "\n"
 done

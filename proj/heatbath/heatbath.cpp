@@ -20,7 +20,7 @@ MAIN_FUNCTION
                                 STR_VAR(rho));
 
     // Output file
-    std::string output_filename = io::filename({"data/domain2D,type=uniform,moves=swap",
+    std::string output_filename = io::filename({"data/domain2D,type=uniform,moves=simpleswap",
                                                 STR_VAR(node_count),
                                                 STR_VAR(rho),
                                                 STR_VAR(n_samples),
@@ -36,7 +36,7 @@ MAIN_FUNCTION
     // Hamiltonian Cycle
     graph::KWGraph kwgraph(domain.metricMatrix());
     graph::HCycle hcycle(kwgraph);
-    graph::HCycle::Swap mcmc(hcycle);
+    graph::HCycle::SimpleSwap mcmc(hcycle);
 
     for (Real beta : betas) {
         Metropolis metropolis(beta);
