@@ -10,7 +10,7 @@ final_beta = 1e7
 n_runs = 60
 rho_vals = np.linspace(0, 1, 11)
 
-for ts in range(21, 25+1):
+for ts in range(26, 27+1):
     total_samples = 2**ts
     for ns in range(1, ts+1):
         n_steps = 2**ns

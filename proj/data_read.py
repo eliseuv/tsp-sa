@@ -79,6 +79,12 @@ def df_read_datafiles(datafiles):
             datafiles[key] = df_read_datafiles(datafiles[key])
         return datafiles
 
+def df_read_datadir_unique(data_dir, reqs_dict={}, keys_dict={}):
+    datafiles = get_datafiles(data_dir, reqs_dict)
+    datafiles = datafiles_multidict(datafiles, keys_dict)
+    datafiles = make_unique_dict(datafiles)
+    return df_read_datafiles(datafiles)
+
 # def average_over(datafiles, field):
 #     df = pd.DataFrame()
 #     idents = []
