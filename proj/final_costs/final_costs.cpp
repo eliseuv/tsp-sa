@@ -9,26 +9,28 @@ MAIN_FUNCTION
     size_t total_samples = std::pow(2, 24);
     size_t n_steps = 1024;
     size_t n_runs = 60;
-    // Real rho = 1.0;
+    Real rho = 1.0;
 
     // PRNG
     MT19937 gen(randomSeed());
 
     // Parse arguments
-    PARSE_ARGS(node_count, initial_beta, final_beta, total_samples, n_steps, n_runs)
+    PARSE_ARGS(node_count, initial_beta, final_beta, total_samples, n_steps, n_runs, rho)
     io::csvStream(std::cout,    STR_VAR(node_count),
                                 STR_VAR(initial_beta),
                                 STR_VAR(final_beta),
                                 STR_VAR(total_samples),
                                 STR_VAR(n_steps),
-                                STR_VAR(n_runs));
+                                STR_VAR(n_runs),
+                                STR_VAR(rho));
 
     size_t n_samples = static_cast<size_t>(static_cast<double>(total_samples)/static_cast<double>(n_steps));
     Real alpha = std::pow(final_beta/initial_beta, 1.0/(n_steps-1));
     Real actual_final_beta;// = std::pow(alpha, n_steps-1)*initial_beta;
     // Output file
-    std::string output_filename = io::filename({"data/domain2D,type=uniform,moves=twist",
+    std::string output_filename = io::filename({"data/domain2D,type=correlated,moves=twist",
                                                 // STR_VAR(node_count),
+                                                STR_VAR(rho),
                                                 STR_VAR(initial_beta),
                                                 STR_VAR(final_beta),
                                                 STR_VAR(total_samples),
@@ -45,8 +47,8 @@ MAIN_FUNCTION
 
         // Domain
         topo::EuclideanSpace2D domain(node_count);
-        domain.distributeUniformly(gen);
-        // domain.distributeCorrelatedCoords(gen, rho);
+        // domain.distributeUniformly(gen);
+        domain.distributeCorrelatedCoords(gen, rho);
 
         // Hamiltonian Cycle
         graph::KWGraph kwgraph(domain.metricMatrix());
