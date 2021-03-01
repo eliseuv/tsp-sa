@@ -20,7 +20,7 @@ void PointSetFiniteMetricSpace::print(std::ostream& output_stream) const {
             if(i != (dim()-1)) output_stream << ",";
         }
         output_stream << std::endl;
-    }  
+    }
 }
 
 void EuclideanSpace::distributeUniformly(MT19937& gen) {
@@ -59,7 +59,7 @@ void PointSetFiniteMetricSpace::plot(Gnuplot& gplt) const {
             gplt.point2D(points_(0, u), points_(1, u));
         }
         gplt.endPoints();
-    } 
+    }
 }
 
 // # Euclidean Domain 2D
@@ -82,13 +82,12 @@ void EuclideanSpace2D::distributeRadially(MT19937& gen, RealDistribution& radial
     }
 }
 
-void EuclideanSpace2D::distributeCorrelatedCoords(MT19937& gen, Real rho, Real size) {
-    UniformRealDistribution u_dist(-0.5, 0.5);
+void EuclideanSpace2D::distributeCorrelatedCoords(MT19937& gen, RealDistribution& dist, Real rho) {
     CorrelatedPairSource corr_pair(rho);
     for (size_t u = 0; u < this->pointCount(); u++) {
-        auto [x,y] = corr_pair(gen, u_dist);
-        this->point(u)[0] = size*x;
-        this->point(u)[1] = size*y;
+        auto [x,y] = corr_pair(gen, dist);
+        this->point(u)[0] = x;
+        this->point(u)[1] = y;
     }
 }
 
@@ -112,7 +111,7 @@ EuclideanSpace2D CylinderStrip::unfold() const {
 
     for (size_t u = 0; u < this->pointCount(); u++)
         unfolded.point(u) = this->point(u);
-    
+
     return unfolded;
 }
 
@@ -152,7 +151,7 @@ EuclideanSpace2D SphereSurface::plateCarree() const {
 
     for (size_t u = 0; u < this->pointCount(); u++)
         plate_carree.point(u) = this->point(u);
-    
+
     return plate_carree;
 }
 

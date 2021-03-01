@@ -8,7 +8,8 @@ final_beta = 1e7
 total_samples = 2**24
 n_steps = total_samples/(2**10)
 n_runs = 120
-rho_vals = sorted(np.append(np.linspace(0, 1, 11), (0.9+0.01*np.arange(1,10))))
+# rho_vals = sorted(np.append(np.linspace(0, 1, 11), (0.9+0.01*np.arange(1,10))))
+rho_vals = 0.99+0.001*np.arange(1,10)
 
 for nc in range(1, 11+1):
     node_count = 2**nc

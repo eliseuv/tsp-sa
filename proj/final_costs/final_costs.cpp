@@ -9,7 +9,8 @@ MAIN_FUNCTION
     size_t total_samples = std::pow(2, 24);
     size_t n_steps = 1024;
     size_t n_runs = 60;
-    Real rho = 1.0;
+    Real rho = 0.9;
+    const Real sigma = 1.0/std::sqrt(12);
 
     // PRNG
     MT19937 gen(randomSeed());
@@ -48,7 +49,13 @@ MAIN_FUNCTION
         // Domain
         topo::EuclideanSpace2D domain(node_count);
         // domain.distributeUniformly(gen);
-        domain.distributeCorrelatedCoords(gen, rho);
+        NormalDistribution dist(0, sigma);
+        domain.distributeCorrelatedCoords(gen, dist, rho);
+
+        Gnuplot gplt;
+        domain.plot(gplt);
+
+        return 0;
 
         // Hamiltonian Cycle
         graph::KWGraph kwgraph(domain.metricMatrix());

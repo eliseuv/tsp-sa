@@ -4,7 +4,7 @@
  * \file topology.hpp
  * \author Eliseu Venites Filho (eliseuv816@gmail.com)
  * \brief Point set topology.
- * 
+ *
  */
 
 #include "core.hpp"
@@ -44,9 +44,10 @@ public:
                 metric_min = metric_k;
             }
         }
-        return {nn_index, metric_min};        
+        return {nn_index, metric_min};
     }
 
+    /// Metric List is a vector container for metric values
     using MetricList = Eigen::Matrix<PositiveReal, Eigen::Dynamic, 1>;
 
     /// Pairwise matric for all elements in subset
@@ -62,7 +63,6 @@ public:
         return metric_list;
     }
 
-    // TODO: Use Eigen symmetric matrix
     using MetricMatrix = Eigen::Matrix<PositiveReal, Eigen::Dynamic, Eigen::Dynamic, Eigen::ColMajor>;
 
     /// Metric matrix for all elements in subset
@@ -77,7 +77,7 @@ public:
         return metric_matrix;
     }
 
-}; // StaticFiniteMetricSpace
+}; // FiniteMetricSpace
 
 // # Point Set Finite Metric Space
 
@@ -162,7 +162,7 @@ public:
 
     void distributeUniformly(MT19937& gen, Real size_x=1, Real size_y=1);
     void distributeRadially(MT19937& gen, RealDistribution& radial_dist);
-    void distributeCorrelatedCoords(MT19937& gen, Real rho, Real size=1.0);
+    void distributeCorrelatedCoords(MT19937& gen, RealDistribution& dist, Real rho);
 
     Eigen::Matrix2d domainBounds() const;
     Real scaling() const;
