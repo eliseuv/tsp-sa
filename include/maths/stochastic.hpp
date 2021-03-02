@@ -4,7 +4,7 @@
  * \file stochastic.hpp
  * \author eliseuv (eliseuv816@gmail.com)
  * \brief PRNGs and distributions.
- * 
+ *
  */
 
 #include "maths/basic_math.hpp"
@@ -14,8 +14,8 @@
 /// Type alias for STL Mersenne Twister RNG
 /**
  * if `Real` is `float` use `std::mt19937`
- * 
- * else if `Real` is `double` use `std::mt19937_64` 
+ *
+ * else if `Real` is `double` use `std::mt19937_64`
  */
 using MT19937 = std::conditional_t<std::is_same<Real, float>::value,      //  if (T is single precision)
                     typename std::mt19937,                                //      use mt19937
@@ -36,7 +36,7 @@ inline auto randomSeed() {
 /// Type alias for STL uniform distribution
 /**
  * if `T` is integral (`int`, `size_t`, `long`, ...) use `std::uniform_int_distribution<T>`
- * 
+ *
  * else if `T` is floating point (`float` or `double`) use `std::uniform_real_distribution<T>`
  */
 template <typename T>
@@ -95,7 +95,7 @@ public:
 
     /**
      * \brief Constructor given mean and standard deviation
-     * 
+     *
      * \param mean: Mean \f$\mu\f$
      * \param stddev: Standard Deviation \f$\sigma\f$
      */
@@ -125,7 +125,7 @@ public:
 
     /**
      * \brief Construct a new Pareto Distribution object
-     * 
+     *
      * \param shape: Shape \f$\alpha\f$
      * \param scale: Scale \f$x_m\f$
      */
@@ -155,7 +155,7 @@ public:
 /// Beta distribution
 /**
  * \f[ p(x) = \frac{x^{\alpha-1}(1-x)^{\beta-1}}{B(\alpha,\beta)} \f]
- * 
+ *
  * where \f$ \displaystyle B(\alpha,\beta) = \frac{\Gamma(\alpha)\Gamma(\beta)}{\Gamma(\alpha+\beta)} \f$
  * and \f$ \displaystyle \Gamma(z) = \int_0^\infty dx x^{z-1}e^{-x} \f$
  */
@@ -169,7 +169,7 @@ public:
 
     /**
      * \brief Construct a new Beta Distribution object
-     * 
+     *
      * \param alpha: Shape alpha \f$\alpha\f$
      * \param beta: Shape beta \f$\beta\f$
      */
@@ -193,7 +193,7 @@ public:
  * \f[
  * p(x;x_0,\alpha) =
  * \begin{cases}
- * \displaystyle \frac{\alpha-1}{2x_0^{1-\alpha}} \quad &\text{if } x \geq x_0 \\
+ * \displaystyle \frac{\alpha-1}{x_0^{1-\alpha}} \quad &\text{if } x \geq x_0 \\
  * 0 \quad &\text{otherwise}
  * \end{cases}
  * \f]
@@ -223,7 +223,7 @@ public:
 
     /// Generate value
     inline virtual Real operator()(MT19937& gen) override {
-        return (x_0_*std::pow(1.0-u_dist_(gen), beta_));
+        return (x_0_*std::pow(u_dist_(gen), beta_));
     }
 
 }; // PowerLawDistribution
