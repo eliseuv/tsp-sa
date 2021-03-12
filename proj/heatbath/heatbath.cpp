@@ -28,7 +28,7 @@ MAIN_FUNCTION
                                                 STR_VAR(x_0),
                                                 STR_VAR(n_samples),
                                                 STR_VAR(run_id),
-                                                "(beta,cost_avg,cost_var).csv"});
+                                                "(beta,scaled_cost_avg).csv"});
     std::cout << STR_VAR(output_filename) << std::endl;
 
     // Domain
@@ -37,6 +37,8 @@ MAIN_FUNCTION
     // domain.distributeCorrelatedCoords(gen, rho);
     PowerLawDistribution plaw_dist(gamma, x_0);
     domain.distributeRadially(gen, plaw_dist);
+
+    Real scaling = domain.scaling();
 
     // Hamiltonian Cycle
     graph::KWGraph kwgraph(domain.metricMatrix());
@@ -47,12 +49,12 @@ MAIN_FUNCTION
         Metropolis metropolis(beta);
         metropolis.sample(mcmc, n_samples);
         auto [cost_avg, cost_var] = metropolis.energyStats(mcmc, n_samples);
-        io::csvStream(std::cout, beta, cost_avg, cost_var);
+        io::csvStream(std::cout, beta, scaling*cost_avg);
 
         // Save data
         std::ofstream output_file(output_filename, std::ios::app);
         output_file << io::floatingPrecision<Real>;
-        io::csvStream(output_file, beta, cost_avg, cost_var);
+        io::csvStream(output_file, beta, scaling*cost_avg);
         output_file.close();
 
     }
