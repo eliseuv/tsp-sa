@@ -63,7 +63,7 @@ MAIN_FUNCTION
         // Hamiltonian Cycle
         graph::KWGraph kwgraph(domain.metricMatrix());
         graph::HCycle hcycle(kwgraph);
-        graph::HCycle::Twist mcmc(hcycle);
+        graph::HCycle::SimpleSwap mcmc(hcycle);
 
         // Annealing
         Annealer sampler(initial_beta, Annealer::geometricCooling(alpha));
