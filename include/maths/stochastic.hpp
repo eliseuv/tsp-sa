@@ -228,6 +228,28 @@ public:
 
 }; // PowerLawDistribution
 
+class SymmetricPowerLawDistribution : public PowerLawDistribution
+{
+private:
+
+    std::bernoulli_distribution coin_flip;
+
+public:
+
+    inline SymmetricPowerLawDistribution(const Real& alpha, const Real& x_0)
+    : PowerLawDistribution(alpha, x_0),
+      coin_flip()
+    {}
+
+    /// Generate value
+    inline virtual Real operator()(MT19937& gen) override {
+        Real plaw = PowerLawDistribution::operator()(gen);
+        if (coin_flip(gen)) return plaw;
+        else return -plaw;
+    }
+
+};
+
 // # Correlated Pairs Source
 
 /// Source of pairs of correlated random variables

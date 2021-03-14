@@ -14,15 +14,16 @@ MAIN_FUNCTION
     MT19937 gen(randomSeed());
 
     // Parse arguments
-    PARSE_ARGS(node_count, n_samples, run_id, gamma, x_0);
+    PARSE_ARGS(node_count, n_samples, gamma, x_0, run_id);
     io::csvStream(std::cout,    STR_VAR(node_count),
                                 STR_VAR(n_samples),
-                                STR_VAR(run_id),
                                 STR_VAR(gamma),
-                                STR_VAR(x_0));
+                                STR_VAR(x_0),
+                                STR_VAR(run_id)
+                                );
 
     // Output file
-    std::string output_filename = io::filename({"data/domain2D,type=plaw,moves=twist",
+    std::string output_filename = io::filename({"data/domain2D,type=plaw_radial,moves=twist",
                                                 STR_VAR(node_count),
                                                 STR_VAR(gamma),
                                                 STR_VAR(x_0),
@@ -33,10 +34,19 @@ MAIN_FUNCTION
 
     // Domain
     topo::EuclideanSpace2D domain(node_count);
+
     // domain.distributeUniformly(gen);
     // domain.distributeCorrelatedCoords(gen, rho);
+
     PowerLawDistribution plaw_dist(gamma, x_0);
     domain.distributeRadially(gen, plaw_dist);
+
+    // SymmetricPowerLawDistribution plaw_dist(gamma, x_0);
+    // domain.setAllCoordsFromDist(plaw_dist, gen);
+
+    // Gnuplot gplt;
+    // domain.plot(gplt);
+    // return 0;
 
     Real scaling = domain.scaling();
 
