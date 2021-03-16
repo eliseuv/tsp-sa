@@ -9,5 +9,5 @@ gamma_vals = [1.5 + k*0.25 for k in range(15)]
 
 # for rho in np.linspace(0.0, 1.0, num=101):
 for gamma in gamma_vals:
-    x_0 = 1e-1
+    x_0 = 1e-2
     print('{},{},{},{}'.format(node_count, n_samples, gamma, x_0))

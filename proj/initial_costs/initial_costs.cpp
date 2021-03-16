@@ -32,8 +32,16 @@ MAIN_FUNCTION
 
         // Domain
         topo::EuclideanSpace2D domain(node_count);
+
         PowerLawDistribution plaw_dist(gamma, x_0);
         domain.distributeRadially(gen, plaw_dist);
+
+        // SymmetricPowerLawDistribution plaw_dist(gamma, x_0);
+        // domain.setAllCoordsFromDist(plaw_dist, gen);
+
+        // Gnuplot gplt;
+        // domain.plot(gplt);
+        // return 0;
 
         initial_costs[n] = graph::defaultHCycleCost(domain)*domain.scaling();
 
