@@ -62,6 +62,12 @@ void PointSetFiniteMetricSpace::plot(Gnuplot& gplt) const {
     }
 }
 
+// # Euclidean Domain
+
+void EuclideanSpace::applyScale(Real scale) {
+    this->points_ = scale*this->points_;
+}
+
 // # Euclidean Domain 2D
 
 void EuclideanSpace2D::distributeUniformly(MT19937& gen, Real size_x, Real size_y) {

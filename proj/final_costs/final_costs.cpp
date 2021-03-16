@@ -41,7 +41,7 @@ MAIN_FUNCTION
                                                 STR_VAR(total_samples),
                                                 STR_VAR(n_steps),
                                                 STR_VAR(n_runs),
-                                                "(gamma,final_cost_avg,final_cost_var,alpha,actual_final_beta).csv"});
+                                                "(gamma,final_cost_scaled_avg,final_cost_scaled_var,alpha,actual_final_beta).csv"});
     std::cout << STR_VAR(output_filename) << std::endl;
 
     // Statistics
@@ -79,7 +79,7 @@ MAIN_FUNCTION
         sampler.annealFixedSteps(mcmc, n_samples, n_steps);
 
         actual_final_beta = sampler.beta();
-        final_costs[n] = hcycle.cost();
+        final_costs[n] = hcycle.cost()*domain.scaling();
 
         auto [final_cost_avg, final_cost_var] = stats::vectorAverageVariance(final_costs, n+1);
         io::csvStream(std::cout, gamma, final_cost_avg, final_cost_var, alpha, actual_final_beta);

@@ -142,6 +142,8 @@ public:
     void distributeUniformly(MT19937& gen, std::initializer_list<Real> size);
     void distributeRadially(MT19937& gen, RealDistribution& radial_dist);
 
+    void applyScale(Real scale);
+
     virtual inline Real metric(size_t u, size_t v) const final { return (point(u) - point(v)).norm();}
 
 }; // EuclideanSpace
