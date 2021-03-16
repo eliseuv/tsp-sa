@@ -21,8 +21,8 @@ MAIN_FUNCTION
     // Output file
     std::string output_filename = io::filename({"data/domain2D,type=plaw_radial",
                                                 STR_VAR(node_count),
-                                                STR_VAR(n_samples),
                                                 STR_VAR(x_0),
+                                                STR_VAR(n_samples),
                                                 "(gamma,scaled_initial_cost_avg,scaled_initial_cost_var).csv"});
     std::cout << STR_VAR(output_filename) << std::endl;
 
