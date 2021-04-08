@@ -10,6 +10,7 @@ MAIN_FUNCTION
     size_t n_steps = 1024;
     size_t n_runs = 60;
     Real rho = 1.0;
+    // Real one_minus_rho = 0;
 
     // PRNG
     MT19937 gen(randomSeed());
@@ -49,6 +50,7 @@ MAIN_FUNCTION
         topo::EuclideanSpace2D domain(node_count);
         // domain.distributeUniformly(gen);
 
+        // Real rho = 1 - one_minus_rho;
         UniformRealDistribution dist(-0.5, 0.5);
         domain.distributeCorrelatedCoords(gen, dist, rho);
 
