@@ -48,7 +48,9 @@ MAIN_FUNCTION
         // Domain
         topo::EuclideanSpace2D domain(node_count);
         // domain.distributeUniformly(gen);
-        domain.distributeCorrelatedCoords(gen, rho);
+
+        UniformRealDistribution dist(-0.5, 0.5);
+        domain.distributeCorrelatedCoords(gen, dist, rho);
 
         // Hamiltonian Cycle
         graph::KWGraph kwgraph(domain.metricMatrix());
