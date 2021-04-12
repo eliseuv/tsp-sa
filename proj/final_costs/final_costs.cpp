@@ -34,7 +34,7 @@ MAIN_FUNCTION
     // Output file
     std::string output_filename = io::filename({"data/domain2D,type=correlated,moves=simpleswap",
                                                 STR_VAR(node_count),
-                                                STR_VAR(rho),
+                                                // STR_VAR(rho),
                                                 // STR_VAR(x_0),
                                                 STR_VAR(initial_beta),
                                                 STR_VAR(final_beta),
