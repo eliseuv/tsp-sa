@@ -32,7 +32,7 @@ MAIN_FUNCTION
     Real alpha = std::pow(final_beta/initial_beta, 1.0/(n_steps-1));
     Real actual_final_beta;// = std::pow(alpha, n_steps-1)*initial_beta;
     // Output file
-    std::string output_filename = io::filename({"data/domain2D,type=correlated,moves=simpleswap",
+    std::string output_filename = io::filename({"data/domain2D,type=correlated,moves=twist",
                                                 STR_VAR(node_count),
                                                 // STR_VAR(rho),
                                                 // STR_VAR(x_0),
@@ -72,7 +72,7 @@ MAIN_FUNCTION
         // Hamiltonian Cycle
         graph::KWGraph kwgraph(domain.metricMatrix());
         graph::HCycle hcycle(kwgraph);
-        graph::HCycle::SimpleSwap mcmc(hcycle);
+        graph::HCycle::Twist mcmc(hcycle);
 
         // Annealing
         Annealer sampler(initial_beta, Annealer::geometricCooling(alpha));
