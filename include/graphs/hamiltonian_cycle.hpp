@@ -4,7 +4,7 @@
  * \file hamiltonian_cycle.hpp
  * \author Eliseu Venites Filho (eliseuv816@gmail.com)
  * \brief Hamiltonian Cycle on a complete weighted graph
- * 
+ *
  */
 
 #include "core.hpp"
@@ -24,7 +24,7 @@ inline Real defaultHCycleCost(const topo::FiniteMetricSpace<PositiveReal>& metri
     const size_t N = metric_space.elementCount();
     PositiveReal cost = metric_space.metric(N-1, 0);
     for (size_t i = 0; i < N-1; i++) cost += metric_space.metric(i, i+1);
-    return cost;    
+    return cost;
 }
 
 // # Nearest Neighbour Cycle
@@ -80,7 +80,7 @@ public:
     class MCMC;
 
     class SimpleSwap;
-    class Swap;
+    // class Swap;
     class Twist;
 
 }; // HCycle
@@ -92,7 +92,7 @@ class HCycle::MCMC: public ::MCMC<State, Real>
 protected:
 
     HCycle *const hcycle_;  ///< Hamiltonian Cycle associated
-    Real local_value_;            
+    Real local_value_;
 
     inline MCMC(HCycle& hcycle)
     : hcycle_(&hcycle)
@@ -165,74 +165,74 @@ public:
 
 // # Swap
 
-class HCycle::Swap: public MCMC
-{
-private:
+// class HCycle::Swap: public MCMC
+// {
+// private:
 
-    size_t i_, j_;
+//     size_t i_, j_;
 
-    std::uniform_int_distribution<size_t> first_state_dist_;
-    std::uniform_int_distribution<size_t> other_state_dist_;
+//     std::uniform_int_distribution<size_t> first_state_dist_;
+//     std::uniform_int_distribution<size_t> other_state_dist_;
 
-public:
+// public:
 
-    inline Swap(HCycle& hcycle)
-    : MCMC(hcycle),
-      i_(0), j_(1),
-      first_state_dist_(0, hcycle.deg()-1),
-      other_state_dist_(1, hcycle.deg()-1)
-    { this->local_value_ = 0.0; }
+//     inline Swap(HCycle& hcycle)
+//     : MCMC(hcycle),
+//       i_(0), j_(1),
+//       first_state_dist_(0, hcycle.deg()-1),
+//       other_state_dist_(1, hcycle.deg()-1)
+//     { this->local_value_ = 0.0; }
 
-    virtual inline void selectNextState(MT19937& gen) final {
-        const size_t N = this->hcycle_->deg();
+//     virtual inline void selectNextState(MT19937& gen) final {
+//         const size_t N = this->hcycle_->deg();
 
-        i_ = first_state_dist_(gen);
-        j_ = (i_ + other_state_dist_(gen)) % N;
+//         i_ = first_state_dist_(gen);
+//         j_ = (i_ + other_state_dist_(gen)) % N;
 
-        this->local_value_ = 0.0;
+//         this->local_value_ = 0.0;
 
-        // Periodic boundaries
-        size_t i_prev = (i_-1)%N, i_next = (i_+1)%N;
-        size_t j_prev = (j_-1)%N, j_next = (j_+1)%N;
+//         // Periodic boundaries
+//         size_t i_prev = (i_-1)%N, i_next = (i_+1)%N;
+//         size_t j_prev = (j_-1)%N, j_next = (j_+1)%N;
 
-        // Check if selected nodes are neighbours
-        if (i_next == j_) {
-            // Old edges: [i_prev]--[i] and [j]--[j_next]
-            this->local_value_ -= this->hcycle_->weight(i_prev, i_);
-            this->local_value_ -= this->hcycle_->weight(j_, j_next);
-            // New edges: [i_prev]--[j] and [i]--[j_next]
-            this->local_value_ += this->hcycle_->weight(i_prev, j_);
-            this->local_value_ += this->hcycle_->weight(i_, j_next);
-        }
-        else if (j_next == i_) {
-            // Old edges: [j_prev]--[j] and [i]--[i_next]
-            this->local_value_ -= this->hcycle_->weight(j_prev, j_);
-            this->local_value_ -= this->hcycle_->weight(i_, i_next);
-            // New edges: [j_prev]--[i] and [j]--[i_next]
-            this->local_value_ += this->hcycle_->weight(j_prev, i_);
-            this->local_value_ += this->hcycle_->weight(j_, i_next);
-        }
-        else {
-            // Old edges: [j_prev]--[j]--[j_next] and [i_prev]--[i]--[i_next]
-            this->local_value_ -= this->hcycle_->weight(j_prev, j_);
-            this->local_value_ -= this->hcycle_->weight(j_, j_next);
-            this->local_value_ -= this->hcycle_->weight(i_prev, i_);
-            this->local_value_ -= this->hcycle_->weight(i_, i_next);
-            // New edges: [j_prev]--[i]--[j_next] and [i_prev]--[j]--[i_next]
-            this->local_value_ += this->hcycle_->weight(j_prev, i_);
-            this->local_value_ += this->hcycle_->weight(i_, j_next);
-            this->local_value_ += this->hcycle_->weight(i_prev, j_);
-            this->local_value_ += this->hcycle_->weight(j_, i_next);
-        }
-    }
+//         // Check if selected nodes are neighbours
+//         if (i_next == j_) {
+//             // Old edges: [i_prev]--[i] and [j]--[j_next]
+//             this->local_value_ -= this->hcycle_->weight(i_prev, i_);
+//             this->local_value_ -= this->hcycle_->weight(j_, j_next);
+//             // New edges: [i_prev]--[j] and [i]--[j_next]
+//             this->local_value_ += this->hcycle_->weight(i_prev, j_);
+//             this->local_value_ += this->hcycle_->weight(i_, j_next);
+//         }
+//         else if (j_next == i_) {
+//             // Old edges: [j_prev]--[j] and [i]--[i_next]
+//             this->local_value_ -= this->hcycle_->weight(j_prev, j_);
+//             this->local_value_ -= this->hcycle_->weight(i_, i_next);
+//             // New edges: [j_prev]--[i] and [j]--[i_next]
+//             this->local_value_ += this->hcycle_->weight(j_prev, i_);
+//             this->local_value_ += this->hcycle_->weight(j_, i_next);
+//         }
+//         else {
+//             // Old edges: [j_prev]--[j]--[j_next] and [i_prev]--[i]--[i_next]
+//             this->local_value_ -= this->hcycle_->weight(j_prev, j_);
+//             this->local_value_ -= this->hcycle_->weight(j_, j_next);
+//             this->local_value_ -= this->hcycle_->weight(i_prev, i_);
+//             this->local_value_ -= this->hcycle_->weight(i_, i_next);
+//             // New edges: [j_prev]--[i]--[j_next] and [i_prev]--[j]--[i_next]
+//             this->local_value_ += this->hcycle_->weight(j_prev, i_);
+//             this->local_value_ += this->hcycle_->weight(i_, j_next);
+//             this->local_value_ += this->hcycle_->weight(i_prev, j_);
+//             this->local_value_ += this->hcycle_->weight(j_, i_next);
+//         }
+//     }
 
-    virtual inline void jumpNextState() final {
-        size_t temp = this->hcycle_->state_[i_];
-        this->hcycle_->state_[i_] = this->hcycle_->state_[j_];
-        this->hcycle_->state_[j_] = temp;
-    }
+//     virtual inline void jumpNextState() final {
+//         size_t temp = this->hcycle_->state_[i_];
+//         this->hcycle_->state_[i_] = this->hcycle_->state_[j_];
+//         this->hcycle_->state_[j_] = temp;
+//     }
 
-};// HCycle::Swap
+// };// HCycle::Swap
 
 // # Twist
 
