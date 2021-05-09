@@ -9,7 +9,7 @@ MAIN_FUNCTION
     size_t total_samples = std::pow(2, 24);
     size_t n_steps = 1024;
     size_t n_runs = 60;
-    Real rho = 0.9;
+    Real rho = 1.0;
     // const Real sigma = 1.0/std::sqrt(12);
     // Real gamma = 5.0;
     // Real x_0 = 1e-1;

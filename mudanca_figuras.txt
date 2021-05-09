@@ -1,0 +1,32 @@
+Figure 5.18
+
+    * Mudar titulo de "SS-SAGCS" para "Swap"
+    * Eixo Y: \frac{\overline{C}_{SA}}{\overline{C}_0}
+    * Tem como deixar o label do eixo Y na horizontal?
+
+Figure 5.19
+
+    * Colocar titulo  "$2$-opt"
+    * Eixo Y: \frac{\overline{C}_{SA}}{\overline{C}_0}
+    * Tem como deixar o label do eixo Y na horizontal?
+
+Figure 5.20
+
+    * Tem como colocar um titulo em cima de cada plot: "Swap" e "$2$-opt"
+    * Eixo Y: \frac{\overline{C}_{SA}}{\overline{C}_0}
+    * Tem como deixar o label do eixo Y na horizontal?
+    * Mudar "Gauss" para "Gaussian" na legenda
+    * Talvez chamar o "Gauss" $\sigma=1$ -scaled" para "Scaled Gaussian"
+
+Figure 5.23
+
+    * Eixo Y: \frac{\overline{C}_{SA}}{\overline{C}_0} para ambas
+    * Tem como deixar o label do eixo Y na horizontal?
+    * Seria posivel me mandar elas separadamente?
+
+Figure 5.23
+
+    * Eixo Y: \frac{\overline{C}_{SA}}{\overline{C}_0} para ambas
+    * Tirar o "Radial symmetry" da figura (b)
+    * Tem como deixar o label do eixo Y na horizontal?
+    * Seria possivel me mandar elas separadamente?s
