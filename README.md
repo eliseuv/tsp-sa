@@ -19,7 +19,7 @@ The project explores concepts such as:
   - `tools/`: I/O helpers, argument parsing.
 - **Extensible Projects**: Unique experiments are organized as separate sub-projects under `proj/`.
 - **Build System**: A comprehensive `Makefile` handles static/shared library generation, project compilation, and dependency management.
-- **Cluster Ready**: Scripts included for running batch jobs on computer clusters (e.g., using `tsp` Task Spooler).
+- **Cluster Ready**: Scripts included for running batch jobs on computer clusters (e.g., using `ts` Task Spooler).
 
 ## Prerequisites
 
@@ -29,7 +29,9 @@ To build and run this project, you need:
 - **Make**: For build orchestration.
 - **Eigen3**: C++ template library for linear algebra.
 - **Python 3**: For generating argument lists for batch runs.
-- **Task Spooler (`tsp`)**: (Optional) For scheduling batch jobs via `run_with_args.sh`.
+- **Task Spooler (`ts`)**: (Optional) For scheduling batch jobs via `run_with_args.sh`.
+
+Alternatively, you can use **Nix** to set up a reproducible development environment with all dependencies pre-configured.
 
 ## Installation & Build
 
@@ -40,7 +42,19 @@ git clone <repository_url>
 cd tsp-sa
 ```
 
-### 2. Build the Library and Default Project
+```
+
+### 2. Development Environment (Optional)
+
+If you have [Nix](https://nixos.org/download.html) installed, you can enter a development shell with all dependencies (`gcc`, `make`, `eigen`, `python3`, `ts`) ready to go:
+
+```sh
+nix develop
+```
+
+This ensures you have the exact versions of tools and libraries needed.
+
+### 3. Build the Library and Default Project
 
 The `Makefile` provides several targets. To build everything (static library, shared library, and the active project):
 
@@ -48,7 +62,9 @@ The `Makefile` provides several targets. To build everything (static library, sh
 make all
 ```
 
-### 3. Build a Specific Project
+```
+
+### 4. Build a Specific Project
 
 To specify which project to build (projects are located in `proj/<project_name>`), edit the `PROJ` variable in the `Makefile` or pass it as an argument:
 
