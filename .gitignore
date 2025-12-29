@@ -4,9 +4,6 @@
 !*.*
 !Makefile
 
-# vscode directory
-.vscode/
-
 # Binaries
 bin/
 *.out
@@ -28,7 +25,10 @@ bin/
 # Videos
 *.mp4
 
-## C++
+# C++
+
+# Build
+build/
 
 # Compiled Object files
 *.slo
@@ -51,7 +51,7 @@ bin/
 *.a
 *.lib
 
-## Python
+# Python
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -64,32 +64,6 @@ __pycache__/
 
 # Jupyter Export
 *.html
-
-## Haskell
-
-dist
-dist-*
-cabal-dev
-*.o
-*.hi
-*.hie
-*.chi
-*.chs.h
-*.dyn_o
-*.dyn_hi
-.hpc
-.hsenv
-.cabal-sandbox/
-cabal.sandbox.config
-*.prof
-*.aux
-*.hp
-*.eventlog
-.stack-work/
-cabal.project.local
-cabal.project.local~
-.HTF/
-.ghc.environment.*
 
 # Environment
 .direnv/
