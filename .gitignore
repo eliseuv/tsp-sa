@@ -1,5 +1,3 @@
-## General
-
 # Files with no extension
 *
 !/**/
@@ -92,3 +90,7 @@ cabal.project.local
 cabal.project.local~
 .HTF/
 .ghc.environment.*
+
+# Environment
+.direnv/
+.envrc
